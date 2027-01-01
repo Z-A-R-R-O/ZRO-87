@@ -47,6 +47,7 @@ def inspect(ttf, woff2, temporary):
         cmap = desktop.getBestCmap()
         require(cmap == web.getBestCmap(), "Desktop and web mappings differ")
         require(set(map(ord, REQUIRED)) == cmap.keys(), "Campaign coverage differs from scope")
+        require(desktop["name"].getDebugName(5) == "Version 1.000", "Wrong release version")
         require(desktop["name"].getDebugName(16) == "ZRO-87", "Wrong family name")
         require(desktop["name"].getDebugName(17) == "Heavy Slanted", "Wrong style name")
         require(desktop["name"].getDebugName(8) == "Veyminore", "Wrong manufacturer")
@@ -56,6 +57,12 @@ def inspect(ttf, woff2, temporary):
                 "Wrong slant or weight metadata")
         require(desktop["OS/2"].fsSelection & (1 << 9), "Missing oblique flag")
         require("fvar" not in desktop and "GPOS" in desktop, "Expected a kerned static face")
+        dropout = bytes.fromhex("B8 01 FF 85 B0 04 8D")
+        for font in desktop, web:
+            require("prep" in font and font["prep"].program.getBytecode() == dropout,
+                    "Missing TrueType smart dropout control")
+        math_widths = {desktop["hmtx"][cmap[ord(char)]][0] for char in "+<=>×−"}
+        require(math_widths == {475}, "Math signs have inconsistent advances")
         require(desktop.getGlyphOrder() == web.getGlyphOrder(), "Web glyph order differs")
         require(desktop["hmtx"].metrics == web["hmtx"].metrics, "Web glyph metrics differ")
         for char in REQUIRED - {" ", "\u00a0"}:

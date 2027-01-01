@@ -6,7 +6,8 @@ import os
 from pathlib import Path
 
 from fontTools.misc.timeTools import timestampSinceEpoch
-from fontTools.ttLib import TTFont
+from fontTools.ttLib import TTFont, newTable
+from fontTools.ttLib.tables.ttProgram import Program
 from ufo2ft import compileTTF
 from ufoLib2 import Font
 
@@ -24,6 +25,12 @@ def build(output):
     woff2 = output / f"{BASENAME}.woff2"
     with Font.open(SOURCE, lazy=False) as source:
         compiled = compileTTF(source, removeOverlaps=False, inplace=False)
+    # Enable smart dropout control for monochrome and legacy rasterizers.
+    prep = newTable("prep")
+    prep.program = Program()
+    prep.program.fromAssembly(["PUSHW[ ] 511", "SCANCTRL[ ]", "PUSHB[ ] 4", "SCANTYPE[ ]"])
+    compiled["prep"] = prep
+    compiled["maxp"].maxStackElements = max(compiled["maxp"].maxStackElements, 1)
     compiled.recalcTimestamp = False
     compiled["head"].created = compiled["head"].modified = timestampSinceEpoch(BUILD_EPOCH)
     compiled.save(ttf)

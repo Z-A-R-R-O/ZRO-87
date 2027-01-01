@@ -27,6 +27,7 @@ ROWS = (
     ("nopqrstuvwxyz", 780, 1024, 940, 4.0),
 )
 LEAN = 0.22
+MATH_SIGNS = "+<=>×−"
 CREATED = "2027/01/01 00:00:00"
 
 
@@ -225,6 +226,14 @@ def add_glyph(font, char, contours, margin):
     return placed, shift
 
 
+def align_math_widths(font):
+    signs = [font[glyph_name(char)] for char in MATH_SIGNS]
+    width = max(glyph.width for glyph in signs)
+    for glyph in signs:
+        glyph.move((round((width - glyph.width) / 2), 0))
+        glyph.width = width
+
+
 def profile(contours):
     """Get outer intersections after removing the common forward lean."""
     samples = {}
@@ -294,8 +303,8 @@ def new_font():
     info.ascender = 787
     info.descender = -250
     info.italicAngle = -12.4
-    info.versionMajor = 0
-    info.versionMinor = 101
+    info.versionMajor = 1
+    info.versionMinor = 0
     info.openTypeHeadCreated = CREATED
     info.openTypeOS2WeightClass = 900
     info.openTypeOS2WidthClass = 3
@@ -356,6 +365,7 @@ def main():
     missing = required - set(outlines) - {" "}
     if missing:
         raise ValueError(f"Missing ASCII characters: {sorted(missing)}")
+    align_math_widths(font)
     add_kerning(font, outlines, reference_advances(origins))
     font.glyphOrder = [".notdef"] + [
         glyph.name for glyph in sorted((g for g in font if g.unicodes), key=lambda g: g.unicodes[0])

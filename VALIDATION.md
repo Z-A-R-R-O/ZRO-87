@@ -1,25 +1,17 @@
-# ZRO-87 v0.101 review checks
+# ZRO-87 v1.000 release audit
 
 | Check | Result |
 | --- | --- |
 | OpenType Sanitizer | Accepted the desktop TTF and web WOFF2. |
+| UFO source | UFOLint passed all 108 glyph files and the UFO structure. |
 | Character coverage | Verified 107 encoded characters, including all 95 printable ASCII characters and typographic quotes, dashes, and other campaign marks. |
-| OpenType metadata | Verified Veyminore manufacturer, ZRO-87 family, Heavy Slanted style, license, weight, oblique designation, and consistent desktop and web glyph metrics. |
-| HarfBuzz | Shaped seven specimen strings without missing glyphs. Compared kerning on and off for `AV` (−105 units), `To` (−90), and `Yo` (−105). |
-| Clean builds | Two builds in separate output directories produced identical TTF and WOFF2 files and matched the candidate files. |
-| Reference silhouettes | Compared all 52 rasterized font letters with their matching reference silhouettes at approximately the source size. Cropped silhouettes were aligned up to three pixels. The minimum intersection-over-union was 97.4% and the median was 98.2%. |
-| Reference spacing | Measured the change in left ink edge position across all 48 adjacent pairs at the PNG’s scale. Mean absolute error fell from 9.30 px in v0.100 to 0.37 px in v0.101. Maximum error fell from 30 px to 1 px. |
-| Windows GDI+ | Loaded the TTF from a private font collection and resolved the family as ZRO-87 Heavy Slanted. |
-| Microsoft Edge | Loaded the embedded WOFF2 from the offline specimen at 1280 px and 390 px. Verified that editing the sample and changing its size updates the preview. |
-| FontBakery OpenType profile | 28 passed, 24 skipped, and one check reported `missing-roman`. That check pairs slanted fonts with an upright companion. The approved scope is one slanted face. Excluding that check gave 28 passed, 24 skipped, zero failures. |
+| OpenType metadata | Verified v1.000, Veyminore manufacturer, ZRO-87 family, Heavy Slanted style, OFL 1.1 license, weight, slant, and matching desktop and web metrics. |
+| Release comparison | Compared all 108 glyphs with v0.101. The contours and GPOS kerning are identical. Six math signs were centered on a common 475-unit advance. Both formats include TrueType smart dropout control. |
+| Reference fidelity | The v0.101 alphabet geometry and spacing carry through to v1.000. The prior comparison of all 52 letters measured minimum 97.4% and median 98.2% silhouette overlap. Across all 48 adjacent pairs the average spacing error was 0.37 px and the maximum was 1 px at the PNG’s scale. |
+| HarfBuzz | Shaped seven specimen strings without missing glyphs. Kerning adjustments were −105 units for `AV`, −90 for `To`, and −105 for `Yo`. |
+| Windows GDI+ | Loaded the desktop font into a private collection and confirmed the family as ZRO-87 Heavy Slanted. All outlines fit the Windows vertical metrics. |
+| Browser specimen | Chrome, Edge, and Firefox loaded the embedded WOFF2 and the comparison image at 1280 px and 390 px. Verified the sample text and size controls. Edge also loaded the specimen directly from disk. |
+| Reproducibility | Two clean builds produced byte-identical TTF and WOFF2 files and matched the release binaries. |
+| FontBakery Universal profile | 73 passed, 50 skipped, 3 informational findings, zero warnings, and one `missing-roman` result from the upright-companion check. Excluding that check produced zero failures. The release scope is one slanted face. |
 
-## Candidate hashes
-
-```text
-0ea010190e684507503a6fc0fefc8667c788df3c4579debb6c1cc643b313d6e3  ZRO-87-HeavySlanted.ttf
-85159c1e3169426ec2b92640be8d4b274be34ae1a14b86aabd183d9ecab9fb44  ZRO-87-HeavySlanted.woff2
-```
-
-## Open review
-
-Owner approval of the letterforms and spacing is pending. Platform testing covered the binaries and Edge specimen. Broader app and operating system testing remains open.
+The [SHA-256 manifest](dist/SHA256SUMS) records the two release binaries. Platform coverage includes Windows font loading and the three browsers listed above.
