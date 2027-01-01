@@ -4,12 +4,14 @@
   <dict>
     <key>A</key>
     <dict>
+      <key>B</key>
+      <integer>-20</integer>
       <key>C</key>
       <integer>-65</integer>
       <key>T</key>
       <integer>-105</integer>
       <key>U</key>
-      <integer>-40</integer>
+      <integer>-45</integer>
       <key>V</key>
       <integer>-105</integer>
       <key>W</key>
@@ -21,23 +23,42 @@
       <key>w</key>
       <integer>-95</integer>
       <key>y</key>
-      <integer>-65</integer>
+      <integer>-70</integer>
+    </dict>
+    <key>B</key>
+    <dict>
+      <key>C</key>
+      <integer>-47</integer>
+    </dict>
+    <key>C</key>
+    <dict>
+      <key>D</key>
+      <integer>-30</integer>
     </dict>
     <key>D</key>
     <dict>
       <key>A</key>
       <integer>-45</integer>
+      <key>E</key>
+      <integer>-25</integer>
       <key>V</key>
-      <integer>-60</integer>
+      <integer>-55</integer>
       <key>W</key>
       <integer>-45</integer>
       <key>Y</key>
       <integer>-75</integer>
     </dict>
+    <key>E</key>
+    <dict>
+      <key>F</key>
+      <integer>-49</integer>
+    </dict>
     <key>F</key>
     <dict>
       <key>A</key>
       <integer>-105</integer>
+      <key>G</key>
+      <integer>-49</integer>
       <key>a</key>
       <integer>-75</integer>
       <key>comma</key>
@@ -51,52 +72,83 @@
       <key>period</key>
       <integer>-105</integer>
       <key>r</key>
-      <integer>-35</integer>
+      <integer>-40</integer>
       <key>u</key>
-      <integer>-35</integer>
+      <integer>-40</integer>
       <key>y</key>
       <integer>-40</integer>
     </dict>
+    <key>G</key>
+    <dict>
+      <key>H</key>
+      <integer>-26</integer>
+    </dict>
+    <key>H</key>
+    <dict>
+      <key>I</key>
+      <integer>-20</integer>
+    </dict>
+    <key>I</key>
+    <dict>
+      <key>J</key>
+      <integer>-21</integer>
+    </dict>
+    <key>J</key>
+    <dict>
+      <key>K</key>
+      <integer>-15</integer>
+    </dict>
     <key>K</key>
     <dict>
+      <key>L</key>
+      <integer>-40</integer>
       <key>O</key>
       <integer>-70</integer>
       <key>T</key>
       <integer>-40</integer>
       <key>Y</key>
-      <integer>-45</integer>
+      <integer>-40</integer>
     </dict>
     <key>L</key>
     <dict>
       <key>C</key>
       <integer>-60</integer>
+      <key>M</key>
+      <integer>-37</integer>
       <key>T</key>
       <integer>-105</integer>
       <key>U</key>
-      <integer>-35</integer>
+      <integer>-40</integer>
       <key>V</key>
       <integer>-105</integer>
       <key>W</key>
-      <integer>-100</integer>
+      <integer>-95</integer>
       <key>Y</key>
       <integer>-105</integer>
       <key>t</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>v</key>
       <integer>-105</integer>
       <key>w</key>
-      <integer>-85</integer>
+      <integer>-90</integer>
       <key>y</key>
       <integer>-70</integer>
+    </dict>
+    <key>N</key>
+    <dict>
+      <key>O</key>
+      <integer>-17</integer>
     </dict>
     <key>O</key>
     <dict>
       <key>A</key>
       <integer>-40</integer>
+      <key>P</key>
+      <integer>-23</integer>
       <key>T</key>
       <integer>-75</integer>
       <key>V</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
       <key>W</key>
       <integer>-40</integer>
       <key>X</key>
@@ -108,6 +160,8 @@
     <dict>
       <key>A</key>
       <integer>-90</integer>
+      <key>Q</key>
+      <integer>-28</integer>
       <key>a</key>
       <integer>-55</integer>
       <key>comma</key>
@@ -119,37 +173,51 @@
       <key>period</key>
       <integer>-105</integer>
     </dict>
+    <key>Q</key>
+    <dict>
+      <key>R</key>
+      <integer>-40</integer>
+    </dict>
     <key>R</key>
     <dict>
       <key>O</key>
-      <integer>-60</integer>
+      <integer>-55</integer>
+      <key>S</key>
+      <integer>-66</integer>
       <key>T</key>
       <integer>-90</integer>
       <key>V</key>
-      <integer>-75</integer>
-      <key>W</key>
       <integer>-70</integer>
+      <key>W</key>
+      <integer>-65</integer>
       <key>Y</key>
       <integer>-85</integer>
+    </dict>
+    <key>S</key>
+    <dict>
+      <key>T</key>
+      <integer>-86</integer>
     </dict>
     <key>T</key>
     <dict>
       <key>A</key>
       <integer>-80</integer>
       <key>C</key>
-      <integer>-70</integer>
+      <integer>-65</integer>
       <key>G</key>
       <integer>-60</integer>
       <key>O</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>S</key>
       <integer>-25</integer>
+      <key>U</key>
+      <integer>-26</integer>
       <key>Z</key>
       <integer>-10</integer>
       <key>a</key>
       <integer>-80</integer>
       <key>c</key>
-      <integer>-85</integer>
+      <integer>-90</integer>
       <key>colon</key>
       <integer>-85</integer>
       <key>comma</key>
@@ -157,7 +225,7 @@
       <key>d</key>
       <integer>-85</integer>
       <key>e</key>
-      <integer>-85</integer>
+      <integer>-90</integer>
       <key>g</key>
       <integer>-90</integer>
       <key>h</key>
@@ -167,7 +235,7 @@
       <key>n</key>
       <integer>-80</integer>
       <key>o</key>
-      <integer>-85</integer>
+      <integer>-90</integer>
       <key>p</key>
       <integer>-85</integer>
       <key>period</key>
@@ -175,7 +243,7 @@
       <key>q</key>
       <integer>-85</integer>
       <key>r</key>
-      <integer>-80</integer>
+      <integer>-85</integer>
       <key>s</key>
       <integer>-80</integer>
       <key>semicolon</key>
@@ -185,7 +253,7 @@
       <key>v</key>
       <integer>-105</integer>
       <key>w</key>
-      <integer>-100</integer>
+      <integer>-105</integer>
       <key>y</key>
       <integer>-100</integer>
     </dict>
@@ -193,6 +261,8 @@
     <dict>
       <key>A</key>
       <integer>-20</integer>
+      <key>V</key>
+      <integer>-40</integer>
     </dict>
     <key>V</key>
     <dict>
@@ -203,7 +273,9 @@
       <key>G</key>
       <integer>-30</integer>
       <key>O</key>
-      <integer>-35</integer>
+      <integer>-30</integer>
+      <key>W</key>
+      <integer>-27</integer>
       <key>a</key>
       <integer>-55</integer>
       <key>c</key>
@@ -242,21 +314,23 @@
       <key>C</key>
       <integer>-25</integer>
       <key>G</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
       <key>O</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
+      <key>X</key>
+      <integer>-27</integer>
       <key>a</key>
-      <integer>-50</integer>
+      <integer>-45</integer>
       <key>c</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>comma</key>
       <integer>-100</integer>
       <key>d</key>
       <integer>-40</integer>
       <key>e</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>g</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
       <key>o</key>
       <integer>-35</integer>
       <key>p</key>
@@ -266,7 +340,7 @@
       <key>q</key>
       <integer>-35</integer>
       <key>r</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
       <key>s</key>
       <integer>-50</integer>
       <key>u</key>
@@ -277,9 +351,11 @@
     <key>X</key>
     <dict>
       <key>C</key>
-      <integer>-80</integer>
+      <integer>-75</integer>
       <key>O</key>
       <integer>-70</integer>
+      <key>Y</key>
+      <integer>-88</integer>
     </dict>
     <key>Y</key>
     <dict>
@@ -290,15 +366,17 @@
       <key>G</key>
       <integer>-50</integer>
       <key>O</key>
-      <integer>-55</integer>
+      <integer>-45</integer>
       <key>S</key>
-      <integer>-25</integer>
+      <integer>-20</integer>
+      <key>Z</key>
+      <integer>-28</integer>
       <key>a</key>
       <integer>-100</integer>
       <key>c</key>
       <integer>-105</integer>
       <key>colon</key>
-      <integer>-95</integer>
+      <integer>-90</integer>
       <key>comma</key>
       <integer>-105</integer>
       <key>d</key>
@@ -312,7 +390,7 @@
       <key>m</key>
       <integer>-65</integer>
       <key>n</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>o</key>
       <integer>-105</integer>
       <key>p</key>
@@ -322,7 +400,7 @@
       <key>q</key>
       <integer>-105</integer>
       <key>r</key>
-      <integer>-65</integer>
+      <integer>-60</integer>
       <key>s</key>
       <integer>-100</integer>
       <key>semicolon</key>
@@ -330,7 +408,32 @@
       <key>u</key>
       <integer>-60</integer>
       <key>y</key>
-      <integer>-55</integer>
+      <integer>-50</integer>
+    </dict>
+    <key>a</key>
+    <dict>
+      <key>b</key>
+      <integer>-28</integer>
+    </dict>
+    <key>b</key>
+    <dict>
+      <key>c</key>
+      <integer>-20</integer>
+    </dict>
+    <key>c</key>
+    <dict>
+      <key>d</key>
+      <integer>-31</integer>
+    </dict>
+    <key>d</key>
+    <dict>
+      <key>e</key>
+      <integer>-36</integer>
+    </dict>
+    <key>e</key>
+    <dict>
+      <key>f</key>
+      <integer>-48</integer>
     </dict>
     <key>f</key>
     <dict>
@@ -338,6 +441,8 @@
       <integer>-105</integer>
       <key>comma</key>
       <integer>-105</integer>
+      <key>g</key>
+      <integer>-114</integer>
       <key>i</key>
       <integer>-10</integer>
       <key>period</key>
@@ -347,6 +452,46 @@
       <key>t</key>
       <integer>-80</integer>
     </dict>
+    <key>g</key>
+    <dict>
+      <key>h</key>
+      <integer>1</integer>
+    </dict>
+    <key>h</key>
+    <dict>
+      <key>i</key>
+      <integer>-14</integer>
+    </dict>
+    <key>i</key>
+    <dict>
+      <key>j</key>
+      <integer>-121</integer>
+    </dict>
+    <key>j</key>
+    <dict>
+      <key>k</key>
+      <integer>5</integer>
+    </dict>
+    <key>k</key>
+    <dict>
+      <key>l</key>
+      <integer>-33</integer>
+    </dict>
+    <key>l</key>
+    <dict>
+      <key>m</key>
+      <integer>-6</integer>
+    </dict>
+    <key>n</key>
+    <dict>
+      <key>o</key>
+      <integer>-23</integer>
+    </dict>
+    <key>o</key>
+    <dict>
+      <key>p</key>
+      <integer>-20</integer>
+    </dict>
     <key>one</key>
     <dict>
       <key>four</key>
@@ -355,6 +500,16 @@
       <integer>-15</integer>
       <key>seven</key>
       <integer>-15</integer>
+    </dict>
+    <key>p</key>
+    <dict>
+      <key>q</key>
+      <integer>-23</integer>
+    </dict>
+    <key>q</key>
+    <dict>
+      <key>r</key>
+      <integer>-9</integer>
     </dict>
     <key>quotedblleft</key>
     <dict>
@@ -382,13 +537,13 @@
       <key>a</key>
       <integer>-40</integer>
       <key>c</key>
-      <integer>-35</integer>
+      <integer>-30</integer>
       <key>comma</key>
       <integer>-105</integer>
       <key>d</key>
-      <integer>-45</integer>
-      <key>e</key>
       <integer>-40</integer>
+      <key>e</key>
+      <integer>-30</integer>
       <key>g</key>
       <integer>-35</integer>
       <key>o</key>
@@ -397,6 +552,13 @@
       <integer>-105</integer>
       <key>q</key>
       <integer>-30</integer>
+      <key>s</key>
+      <integer>-52</integer>
+    </dict>
+    <key>s</key>
+    <dict>
+      <key>t</key>
+      <integer>-46</integer>
     </dict>
     <key>seven</key>
     <dict>
@@ -404,6 +566,16 @@
       <integer>-105</integer>
       <key>period</key>
       <integer>-105</integer>
+    </dict>
+    <key>t</key>
+    <dict>
+      <key>u</key>
+      <integer>-44</integer>
+    </dict>
+    <key>u</key>
+    <dict>
+      <key>v</key>
+      <integer>-30</integer>
     </dict>
     <key>v</key>
     <dict>
@@ -414,13 +586,15 @@
       <key>e</key>
       <integer>-30</integer>
       <key>g</key>
-      <integer>-25</integer>
+      <integer>-30</integer>
       <key>o</key>
-      <integer>-25</integer>
+      <integer>-30</integer>
       <key>period</key>
       <integer>-90</integer>
       <key>s</key>
       <integer>-40</integer>
+      <key>w</key>
+      <integer>-22</integer>
     </dict>
     <key>w</key>
     <dict>
@@ -429,32 +603,41 @@
       <key>comma</key>
       <integer>-105</integer>
       <key>e</key>
-      <integer>-30</integer>
+      <integer>-25</integer>
       <key>g</key>
+      <integer>-25</integer>
+      <key>o</key>
+      <integer>-25</integer>
+      <key>period</key>
+      <integer>-80</integer>
+      <key>s</key>
+      <integer>-40</integer>
+      <key>x</key>
       <integer>-30</integer>
+    </dict>
+    <key>x</key>
+    <dict>
+      <key>y</key>
+      <integer>-58</integer>
+    </dict>
+    <key>y</key>
+    <dict>
+      <key>a</key>
+      <integer>-40</integer>
+      <key>comma</key>
+      <integer>-105</integer>
+      <key>e</key>
+      <integer>-25</integer>
+      <key>g</key>
+      <integer>-25</integer>
       <key>o</key>
       <integer>-25</integer>
       <key>period</key>
       <integer>-85</integer>
       <key>s</key>
-      <integer>-40</integer>
-    </dict>
-    <key>y</key>
-    <dict>
-      <key>a</key>
-      <integer>-45</integer>
-      <key>comma</key>
-      <integer>-105</integer>
-      <key>e</key>
-      <integer>-30</integer>
-      <key>g</key>
-      <integer>-30</integer>
-      <key>o</key>
-      <integer>-25</integer>
-      <key>period</key>
-      <integer>-90</integer>
-      <key>s</key>
-      <integer>-40</integer>
+      <integer>-35</integer>
+      <key>z</key>
+      <integer>-21</integer>
     </dict>
   </dict>
 </plist>

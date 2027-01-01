@@ -35,11 +35,17 @@ def build(output):
 def write_specimen(woff2):
     template = ROOT / "specimen" / "template.html"
     html = template.read_text(encoding="utf-8")
-    if html.count("__WOFF2__") != 1:
-        raise ValueError("Specimen template must have one web font placeholder")
-    data = base64.b64encode(woff2.read_bytes()).decode("ascii")
+    assets = {
+        "__WOFF2__": woff2,
+        "__REFERENCE__": ROOT / "reference" / "alphabet.png",
+    }
+    for placeholder, path in assets.items():
+        if html.count(placeholder) != 1:
+            raise ValueError(f"Specimen template requires exactly one {placeholder} placeholder")
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        html = html.replace(placeholder, data)
     destination = template.with_name("index.html")
-    destination.write_text(html.replace("__WOFF2__", data), encoding="utf-8", newline="\n")
+    destination.write_text(html, encoding="utf-8", newline="\n")
     return destination
 
 

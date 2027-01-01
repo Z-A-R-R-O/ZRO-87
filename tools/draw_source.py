@@ -38,6 +38,7 @@ def alphabet_shapes():
     if hashlib.sha256(RASTER.read_bytes()).hexdigest() != EXPECTED_RASTER:
         raise ValueError("Alphabet reference checksum has changed")
     pixels = np.asarray(Image.open(RASTER).convert("L"))
+    ink = 255 - pixels
     _, labels, stats, _ = cv2.connectedComponentsWithStats(
         (pixels < 140).astype(np.uint8), connectivity=8
     )
@@ -58,17 +59,28 @@ def alphabet_shapes():
             ids = [index]
             if char in "ij":
                 ids.append(dots["ij".index(char)][2])
-            x, y, width, height = cv2.boundingRect(np.isin(labels, ids).astype(np.uint8))
-            mask = np.isin(labels[y:y+height, x:x+width], ids).astype(np.uint8)
-            # Subpixel blur suppresses the staircase of the reference pixels.
-            upsample = 4
+            glyph_mask = np.isin(labels, ids).astype(np.uint8)
+            x, y, width, height = cv2.boundingRect(glyph_mask)
             padding = 4
-            mask = np.pad(mask * 255, padding)
-            enlarged = cv2.resize(mask, None, fx=upsample, fy=upsample, interpolation=cv2.INTER_CUBIC)
-            smooth = cv2.GaussianBlur(enlarged, (0, 0), sigmaX=3.9)
+            x -= padding
+            y -= padding
+            crop = np.s_[y:y+height+2*padding, x:x+width+2*padding]
+            own = glyph_mask[crop]
+            other = (labels[crop] != 0) & (own == 0)
+            # Keep the antialiased edge of this letter, even when its
+            # slant makes the neighboring letter's bounding box overlap.
+            own_distance = cv2.distanceTransform(1 - own, cv2.DIST_L2, cv2.DIST_MASK_PRECISE)
+            other_distance = cv2.distanceTransform(
+                (~other).astype(np.uint8), cv2.DIST_L2, cv2.DIST_MASK_PRECISE
+            )
+            isolated = np.where(own_distance < other_distance, ink[crop], 0).astype(np.uint8)
+            upsample = 4
+            enlarged = cv2.resize(
+                isolated, None, fx=upsample, fy=upsample, interpolation=cv2.INTER_CUBIC
+            )
+            smooth = cv2.GaussianBlur(enlarged, (0, 0), sigmaX=2.4)
             cutoff = (smooth >= 128).astype(np.uint8)
-            top = (baseline - y + padding) * scale
-            yield char, contour_points(cutoff, scale / upsample, top, 4.4)
+            yield char, contour_points(cutoff, scale / upsample, (baseline-y)*scale, 3.4), x*scale
 
 
 def contour_points(mask, scale, top, tolerance):
@@ -210,7 +222,7 @@ def add_glyph(font, char, contours, margin):
     placed = [[(round(x + shift), round(y)) for x, y in contour] for contour in contours]
     for contour in placed:
         draw_contour(pen, contour)
-    return placed
+    return placed, shift
 
 
 def profile(contours):
@@ -228,7 +240,16 @@ def profile(contours):
     return samples
 
 
-def add_kerning(font, outlines):
+def reference_advances(origins):
+    """Recover design-unit spacing between each pair shown in the PNG."""
+    return {
+        (left, right): origins[right] - origins[left]
+        for letters, *_ in ROWS
+        for left, right in zip(letters, letters[1:])
+    }
+
+
+def add_kerning(font, outlines, measured_advances):
     profiles = {char: profile(points) for char, points in outlines.items()}
     pairs = set()
     for left, rights in {
@@ -241,11 +262,20 @@ def add_kerning(font, outlines):
         "’": "adgost", "“": "AT", "‘": "AT", "7": ".,", "1": "147",
     }.items():
         pairs.update((left, right) for right in rights)
-    for left, right in sorted(pairs):
+    for left, right in sorted(pairs | measured_advances.keys()):
         lprof, rprof = profiles[left], profiles[right]
         width = font[glyph_name(left)].width
         gaps = [width + rprof[height][0] - lprof[height][1] for height in lprof.keys() & rprof.keys()]
-        if gaps:
+        if not gaps:
+            continue
+        if (left, right) in measured_advances:
+            # Preserve the reference's tighter spacing without introducing
+            # contacts where the sampled outlines are almost touching.
+            desired = measured_advances[(left, right)] - width
+            adjustment = max(math.ceil(10 - min(gaps)), round(desired))
+            if adjustment:
+                font.kerning[(glyph_name(left), glyph_name(right))] = adjustment
+        else:
             adjustment = max(-105, 5 * round((34 - min(gaps)) / 5))
             if adjustment <= -10:
                 font.kerning[(glyph_name(left), glyph_name(right))] = adjustment
@@ -265,7 +295,7 @@ def new_font():
     info.descender = -250
     info.italicAngle = -12.4
     info.versionMajor = 0
-    info.versionMinor = 100
+    info.versionMinor = 101
     info.openTypeHeadCreated = CREATED
     info.openTypeOS2WeightClass = 900
     info.openTypeOS2WidthClass = 3
@@ -312,20 +342,21 @@ def main():
         space = font.newGlyph(glyph_name(char))
         space.unicodes = [ord(char)]
         space.width = 235
-    outlines = {
-        char: add_glyph(font, char, contours, 20)
-        for char, contours in alphabet_shapes()
-    }
+    outlines = {}
+    origins = {}
+    for char, contours, reference_x in alphabet_shapes():
+        outlines[char], shift = add_glyph(font, char, contours, 20)
+        origins[char] = reference_x - shift
     for char, parts in SYMBOLS.items():
         contours = symbol_shape(parts)
         if not contours:
             raise ValueError(f"No contours for {char!r}")
-        outlines[char] = add_glyph(font, char, contours, 25)
+        outlines[char], _ = add_glyph(font, char, contours, 25)
     required = set(string.printable[:95])
     missing = required - set(outlines) - {" "}
     if missing:
         raise ValueError(f"Missing ASCII characters: {sorted(missing)}")
-    add_kerning(font, outlines)
+    add_kerning(font, outlines, reference_advances(origins))
     font.glyphOrder = [".notdef"] + [
         glyph.name for glyph in sorted((g for g in font if g.unicodes), key=lambda g: g.unicodes[0])
     ]
