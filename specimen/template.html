@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZRO-87 Heavy Slanted | Veyminore</title>
+<style>
+  @font-face {
+    font-family: "ZRO-87 Display";
+    src: url("data:font/woff2;base64,__WOFF2__") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    color-scheme: light;
+    --paper: #fcf5e5;
+    --ink: #211b18;
+    --red: #a92325;
+    --line: #c9bba7;
+    --display: "ZRO-87 Display", Impact, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, sans-serif;
+  }
+  main { max-width: 1500px; margin-inline: auto; padding-inline: clamp(22px, 5vw, 78px); }
+  header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 28px 19px;
+    border-bottom: 1px solid var(--line);
+    font-size: .83rem;
+  }
+  header strong { text-transform: uppercase; letter-spacing: .11em; }
+  header span { text-align: right; }
+  section { padding-block: clamp(34px, 5vw, 78px); }
+  section + section { border-top: 1px solid var(--line); }
+  h1, .campaign, .wordmark, .letters, .sample {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 900;
+    font-kerning: normal;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    color: var(--red);
+    font-size: clamp(116px, 22vw, 375px);
+    line-height: .82;
+    padding: .02em .07em .08em .01em;
+  }
+  .name {
+    margin: 19px 0 0;
+    color: var(--red);
+    font-size: .95rem;
+    font-weight: 740;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+  }
+  .usage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(24px, 5vw, 70px);
+  }
+  h2 { margin: 0 0 14px; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+  .campaign { font-size: clamp(42px, 7.2vw, 125px); line-height: .88; }
+  .wordmark { color: var(--red); font-size: clamp(49px, 8vw, 115px); line-height: .89; }
+  .letters { font-size: clamp(23px, 6.9vw, 106px); line-height: 1; margin-block: 6px; }
+  .characters { font-size: clamp(23px, 5.2vw, 74px); }
+  .try { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .4fr); gap: 23px; }
+  .try h2, .sample { grid-column: 1 / -1; }
+  label { display: block; font-weight: 650; }
+  input, textarea { display: block; width: 100%; margin-top: 7px; }
+  textarea {
+    min-height: 3.25rem;
+    resize: vertical;
+    border: 1px solid #988b79;
+    border-radius: 3px;
+    color: inherit;
+    background: #fffaf0;
+    padding: 10px;
+    font: inherit;
+  }
+  input[type="range"] { accent-color: var(--red); }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+  .sample { font-size: min(var(--preview-size, 90px), 18vw); line-height: 1; }
+  footer { border-top: 1px solid var(--line); padding-block: 17px 30px; font-size: .85rem; }
+  @media (max-width: 650px) {
+    .usage, .try { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+<main>
+  <header>
+    <strong>Veyminore Type System</strong>
+    <span id="font-status" role="status">Loading specimen font</span>
+  </header>
+  <section aria-labelledby="title">
+    <h1 id="title">ZRO-87</h1>
+    <p class="name">Heavy Slanted · Review candidate</p>
+  </section>
+  <section class="usage" aria-label="Display examples">
+    <div>
+      <h2>Campaign headline</h2>
+      <p class="campaign">Don’t miss out!<br>24 hours only.</p>
+    </div>
+    <div>
+      <h2>Wordmark study</h2>
+      <p class="wordmark">Good Rush</p>
+    </div>
+  </section>
+  <section aria-labelledby="alphabet">
+    <h2 id="alphabet">Character set</h2>
+    <p class="letters">ABCDEFGHIJKLM</p>
+    <p class="letters">NOPQRSTUVWXYZ</p>
+    <p class="letters">abcdefghijklm</p>
+    <p class="letters">nopqrstuvwxyz</p>
+    <p class="letters characters">0123456789</p>
+    <p class="letters characters">!? .,:; ’ ‘ “ ” … - – — ( ) [ ] { }</p>
+    <p class="letters characters"># $ % &amp; @ + = * / \ | &lt; &gt; ^ ~ _ &#96; ' " × − • ·</p>
+  </section>
+  <section class="try" aria-labelledby="try">
+    <h2 id="try">Try a headline</h2>
+    <label>Sample text
+      <textarea id="sample-text" rows="2" maxlength="160">Go big. Don’t blink.</textarea>
+    </label>
+    <label>Size <output id="size-value" for="size">90</output> px
+      <input id="size" type="range" min="28" max="160" value="90">
+    </label>
+    <p class="sample" id="sample">Go big. Don’t blink.</p>
+  </section>
+  <footer>ZRO-87 Heavy Slanted · v0.100 · English display specimen</footer>
+</main>
+<script>
+  const status = document.querySelector("#font-status");
+  const text = document.querySelector("#sample-text");
+  const sample = document.querySelector("#sample");
+  const size = document.querySelector("#size");
+  const value = document.querySelector("#size-value");
+
+  text.addEventListener("input", () => { sample.textContent = text.value; });
+  size.addEventListener("input", () => {
+    sample.style.setProperty("--preview-size", size.value + "px");
+    value.value = size.value;
+  });
+
+  document.fonts.load('900 80px "ZRO-87 Display"', "ZRO-87 Don’t!").then((faces) => {
+    const loaded = faces.length === 1 && faces[0].status === "loaded";
+    status.textContent = loaded ? "ZRO-87 font loaded" : "Specimen font unavailable";
+    status.dataset.fontState = loaded ? "loaded" : "error";
+  }).catch(() => {
+    status.textContent = "Specimen font unavailable";
+    status.dataset.fontState = "error";
+  });
+</script>
